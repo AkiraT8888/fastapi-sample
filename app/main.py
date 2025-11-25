@@ -8,11 +8,22 @@ from .services import ItemService
 
 app = FastAPI()
 
+# ---------------------------
+# ① グローバルなリポジトリを1個だけ作る
+# ---------------------------
+_real_repo = InMemoryItemRepository()
+
+# ② そのリポジトリ用のサービスを一時的に作って
+#    初期データを投入（面接・デモ用）
+_seed_service = ItemService(_real_repo)
+_seed_service.create_item(ItemCreate(name="Apple"))
+_seed_service.create_item(ItemCreate(name="Orange"))
+
 
 # 依存性注入ポイント：ここをテストで差し替える
 def get_repository() -> ItemRepository:
-    # 実際はここでDBセッションを張ったりする
-    return InMemoryItemRepository()
+    # ★ ここでは毎回同じ _real_repo を返す
+    return _real_repo
 
 
 def get_item_service(repo: ItemRepository = Depends(get_repository)) -> ItemService:
