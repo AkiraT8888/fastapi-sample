@@ -25,3 +25,29 @@ app/
 tests/
 ├── test_service.py # Unit Test（UseCase 単体テスト）
 └── test_api.py # Integration Test（API + DI + Mock DB）
+
+## 🚀 実行方法
+
+### 1. インストール
+
+```bash
+pip install -r requirements.txt
+```
+
+### 2. API 起動
+```bash
+uvicorn app.main:app --reload
+```
+http://localhost:8000/items にアクセスできます。
+
+### テスト実行
+pytest
+
+含まれているテスト
+
+Unit Test（test_service.py）
+UseCase 層のみを FakeRepo（モック）でテスト
+
+Integration Test（test_api.py）
+FastAPI TestClient + 依存性注入 override を使い
+モック DB を差し替えて API 全体の複合テスト

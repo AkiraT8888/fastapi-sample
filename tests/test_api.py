@@ -7,12 +7,15 @@ from app.repositories import InMemoryItemRepository, ItemRepository
 
 # テスト専用の“モックDB”
 class TestInMemoryRepo(InMemoryItemRepository):
+    __test__ = False
     pass
+
+test_repo = TestInMemoryRepo()
 
 
 def override_get_repository() -> ItemRepository:
-    # テストごとに独立したインスタンスを返す
-    return TestInMemoryRepo()
+     # 毎リクエスト同じインスタンスを返す
+    return test_repo
 
 
 # 依存性を差し替え（これがモックDB利用のキモ）
